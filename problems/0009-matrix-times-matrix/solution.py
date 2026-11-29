@@ -5,3 +5,4 @@ def matrixmul(a:list[list[int|float]],
         return -1
     c=np.matmul(np.array(a),np.array(b))
     return c.tolist()
+    #other way ofcourse is just a loop with dot product and appending a list with rows
