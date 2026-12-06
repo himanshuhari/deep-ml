@@ -1,4 +1,5 @@
 import numpy as np
+import math
 
 def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     B = np.matmul(np.transpose(A), A)
@@ -7,7 +8,7 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     B_eigenvalues = B_eigenvalues[::-1]
     V = V[:, ::-1]
 
-    B_eigenvalues = np.sqrt(B_eigenvalues)
+    B_eigenvalues = [math.sqrt(i) for i in B_eigenvalues]
 
     S = np.zeros((len(A), len(A[0])))
 
