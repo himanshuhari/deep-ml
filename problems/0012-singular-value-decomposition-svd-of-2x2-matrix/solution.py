@@ -7,7 +7,7 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
     B_eigenvalues = B_eigenvalues[::-1]
     V = V[:, ::-1]
 
-    B_eigenvalues = np.sqrt(np.maximum(B_eigenvalues, 0))
+    B_eigenvalues = np.sqrt(B_eigenvalues)
 
     S = np.zeros((len(A), len(A[0])))
 
