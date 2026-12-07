@@ -5,13 +5,18 @@ def calculate_matrix_mean(matrix: list[list[float]], mode: str) -> list[float]:
     if(mode=='row'):
         means=[]
         for i in range(m):
-            means.append(float(np.mean(matrix[i])))
+            total=0
+            for j in range(n):
+                total += matrix[i][j]
+            means.append(float(total/n))
     else:
         means=[]
         for j in range(n):
-            column=[]
+        
+            total=0
+
             for i in range(m):
-                column.append(matrix[i][j])
-            means.append(float(np.mean(column)))
+                total += matrix[i][j]
+            means.append(float(float(total/m)))
 
     return means
