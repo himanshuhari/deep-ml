@@ -1,6 +1,10 @@
-import numpy as np
+import math
 def calculate_eigenvalues(matrix: list[list[float|int]]) -> list[float]:
-    A=np.array(matrix)
-    eigenvalues=list(np.linalg.eigvals(A))
-    eigenvalues.sort(reverse=True)
+    trace=matrix[0][0]+matrix[1][1]
+    det=(matrix[0][0]*matrix[1][1])-(matrix[0][1]*matrix[1][0])
+    eigenvalues=[]
+
+    eigenvalues.append((trace+math.sqrt(trace*trace-4*det))/(2))
+    eigenvalues.append((trace-math.sqrt(trace*trace-4*det))/(2))
+    
     return eigenvalues
