@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:39:03.877Z",
+  "generated_at": "2026-12-07T04:43:42.172Z",
   "items": {
     "problem:1": {
       "kind": "problem",
@@ -114,9 +114,9 @@
       "url": "https://www.deep-ml.com/problems/9",
       "path": "problems/0009-matrix-times-matrix",
       "first_solved_at": "2026-11-29T11:47:51.851Z",
-      "last_pushed_at": "2026-11-29T11:48:40.322Z",
+      "last_pushed_at": "2026-12-07T04:44:17.277Z",
       "language": "python",
-      "lines": 8
+      "lines": 17
     },
     "problem:10": {
       "kind": "problem",
