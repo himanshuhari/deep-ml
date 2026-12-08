@@ -1,33 +1,29 @@
 def determinant_4x4(matrix: list[list[int|float]]) -> float:
     # Your recursive implementation here
 
-    def get_smaller_mat(a: list[list[int|float]],index) -> list[list[int|float]]:
+    def determinant(mat: list[list[int|float]]) -> float:
 
-        small_matrix=[]
+        n=len(mat)
 
-        for i in range(1,len(a),1):
-            enteries=[]                  #we only care with the determinant along any row which i am 
-            for j in range(len(a[0])):   #keeping as along row 0
-                if(j != index):
-                    enteries.append(a[i][j])
-            small_matrix.append(enteries)
+        if (n==1):
+            return mat[0][0]
 
-        return small_matrix
+        if (n==2):
+            return ((mat[0][0]*mat[1][1])-(mat[0][1]*mat[1][0]))
 
+        def get_smaller_mat(a: list[list[int|float]],index) -> list[list[int|float]]:
 
-    def determinant_2by2(mat2: list[list[int|float]]) -> float:
-        return ((mat2[0][0]*mat2[1][1])-(mat2[0][1]*mat2[1][0]))
+            small_matrix=[[a[i][j] for j in range(n) if j != index] for i in range(1,n)]
 
-    def determinant_3by3(mat3: list[list[int|float]]) -> float:
-        total=0
-        for i in range(len(mat3[0])):
-            total += ((-1)**(0+i)) * mat3[0][i] * determinant_2by2(get_smaller_mat(mat3,i))
+            return small_matrix   
+
+        total = 0 
+        for i in range(n):
+            total +=  ((-1)**(0+i)) * mat[0][i] * determinant(get_smaller_mat(mat,i))
+        
+
         return total
     
-    total = 0
-    for i in range(len(matrix[0])):
-        total += ((-1)**(0+i)) * matrix[0][i]*determinant_3by3(get_smaller_mat(matrix,i))
-    
-    return total
+    return determinant(matrix)
 
     pass
